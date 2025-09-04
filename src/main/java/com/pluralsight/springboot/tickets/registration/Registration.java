@@ -1,9 +1,12 @@
 package com.pluralsight.springboot.tickets.registration;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public record Registration(
         int id,
-        Integer productId,
+        @NotNull(message = "productId is required") Integer productId,
         String ticketCode,
-        String attendeeName
+        @NotBlank(message = "attendeeName is required") String attendeeName
 ) {
 }
